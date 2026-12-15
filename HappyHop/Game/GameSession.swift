@@ -28,6 +28,15 @@ final class GameSession: GameSceneDelegate {
         scene = GameScene(size: CGSize(width: 844, height: 390))
         scene.gameDelegate = self
         audio.setMusicActive(true)
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-autoplay") {
+            scene.autoplay = true
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2))
+                self?.play()
+            }
+        }
+        #endif
     }
 
     // MARK: Actions from the UI

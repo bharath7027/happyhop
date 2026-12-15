@@ -33,12 +33,13 @@ struct HUDView: View {
                     .font(.system(size: 20, weight: .bold, design: .rounded))
             }
             .foregroundStyle(.white)
-            .shadow(color: Color(Palette.sky).opacity(0.9), radius: 0, y: 3)
-            .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
+            .shadow(color: Color(Palette.sky), radius: 0, y: 3)
+            .shadow(color: Color(Palette.ink).opacity(0.35), radius: 3, y: 2)
             .allowsHitTesting(false)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Score \(session.score) meters")
         }
         .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }

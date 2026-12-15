@@ -4,6 +4,23 @@ struct HomeView: View {
     @Environment(GameSession.self) private var session
 
     var body: some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-keyart") {
+            // Clean marketing art for App Store header images: title only, no controls.
+            GeometryReader { geo in
+                TitleView(fontSize: geo.size.height * 0.2)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, geo.size.height * 0.1)
+            }
+        } else {
+            menu
+        }
+        #else
+        menu
+        #endif
+    }
+
+    private var menu: some View {
         GeometryReader { geo in
             ZStack(alignment: .topTrailing) {
                 VStack(spacing: geo.size.height * 0.03) {

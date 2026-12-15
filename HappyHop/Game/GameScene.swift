@@ -21,6 +21,10 @@ final class GameScene: SKScene {
 
     weak var gameDelegate: GameSceneDelegate?
     private(set) var mode: Mode = .menu
+    #if DEBUG
+    /// Debug bot for automated screenshots (launch argument -autoplay). Not in Release builds.
+    var autoplay = false
+    #endif
 
     // Node tree
     private let world = SKNode()
@@ -259,6 +263,12 @@ final class GameScene: SKScene {
             }
         }
 
+        #if DEBUG
+        if autoplay && mode == .playing && grounded,
+           obstacles.contains(where: { $0.node.position.x > playerX && $0.node.position.x - playerX < runSpeed * 0.30 + 20 }) {
+            jump()
+        }
+        #endif
         moveObjects(dx: dx)
         stepPlayerPhysics(d)
         if mode == .playing { checkCollisions() }
